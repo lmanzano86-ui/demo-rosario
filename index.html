@@ -938,6 +938,14 @@ body{padding-bottom:82px}
   if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
     paneles.forEach(function(p){ p.addEventListener('mouseenter', function(){ abrir(p); }); });
   }
+  // Al salir de la sección y volver, el acordeón regresa a la primera foto: Rosario
+  if('IntersectionObserver' in window && paneles.length){
+    var seccionNosotros=document.getElementById('nosotros');
+    var obsNosotros=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){ if(!en.isIntersecting){ abrir(paneles[0]); } });
+    },{threshold:0});
+    if(seccionNosotros) obsNosotros.observe(seccionNosotros);
+  }
 })();
 </script>
 <script>
