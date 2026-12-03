@@ -159,7 +159,9 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08}
 
 
 /* ---------- Contáctanos ---------- */
-.contacto{background:var(--noche)}
+.contacto{position:relative;background:var(--noche)}
+.contacto::before{content:"";position:absolute;inset:0;background:url('imgs/contacto.webp') center/cover;opacity:.45;pointer-events:none}
+.contacto .contenedor{position:relative;z-index:1}
 .contacto h2{font-size:40px;font-size:clamp(30px,5vw,44px);color:#fff;text-align:center;margin:10px 0 8px;cursor:pointer;transition:color .3s ease}
 .contacto h2:hover,.contacto h2:focus-visible{color:var(--dorado-claro)}
 .contacto .sub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--dorado-claro);text-align:center;margin-bottom:36px}
