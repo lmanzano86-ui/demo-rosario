@@ -275,6 +275,8 @@ body{padding-bottom:82px}
 .portada-menu .sobre{color:var(--dorado-claro);letter-spacing:.34em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:20px}
 #cartaPanel{display:none}
 #cartaPanel.visible{display:block;animation:apareceCarta .6s ease}
+#contactoPanel{display:none}
+#contactoPanel.visible{display:block;animation:apareceCarta .6s ease}
 @keyframes apareceCarta{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 
@@ -548,9 +550,13 @@ body{padding-bottom:82px}
 <!-- CONTACTO: sección de la página (antes ventana) -->
 <section class="seccion contacto" id="contacto">
   <div class="contenedor">
+    <div id="contactoPortada">
     <p class="sobre" data-es="Estamos para ti" data-en="We Are Here for You">Estamos para ti</p>
     <h2 data-es="Contáctanos" data-en="Contact Us">Contáctanos</h2>
     <p class="sub" data-es="¡Escríbenos!" data-en="Drop us a line!">¡Escríbenos!</p>
+      <button class="btn btn-accion" id="btnMostrarContacto" type="button" data-es="Mostrar formulario" data-en="Show Form">Mostrar formulario</button>
+    </div>
+    <div id="contactoPanel">
     <form class="form-contacto" id="formContacto">
       <label for="ct-nombre" data-es="Nombre" data-en="Name">Nombre</label>
       <input type="text" id="ct-nombre" name="nombre" autocomplete="name">
@@ -565,6 +571,7 @@ body{padding-bottom:82px}
     </form>
     <div class="gracias" id="graciasContacto" role="status">
       <p data-es="¡Mensaje recibido! Te respondemos muy pronto." data-en="Message received! We will get back to you very soon.">¡Mensaje recibido! Te respondemos muy pronto.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -637,6 +644,21 @@ body{padding-bottom:82px}
   document.querySelectorAll('a[href="#menus"]').forEach(function(a){ a.addEventListener('click',function(){ mostrarMenu(false); }); });
   if(location.hash==='#menus'){ mostrarMenu(false); }
 
+  // Contacto: igual que el menú — oculto; se expande con su botón y se cierra al seguir navegando
+  var contactoPanel=document.getElementById('contactoPanel');
+  var portadaContacto=document.getElementById('contactoPortada');
+  function mostrarContacto(desplazar){
+    if(!contactoPanel) return;
+    var yaVisible=contactoPanel.classList.contains('visible');
+    contactoPanel.classList.add('visible');
+    if(portadaContacto) portadaContacto.style.display='none';
+    if(desplazar && !yaVisible){ setTimeout(function(){ contactoPanel.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+  }
+  var btnMC=document.getElementById('btnMostrarContacto');
+  if(btnMC) btnMC.addEventListener('click',function(){ mostrarContacto(true); });
+  document.querySelectorAll('a[href="#contacto"]').forEach(function(a){ a.addEventListener('click',function(){ mostrarContacto(false); }); });
+  if(location.hash==='#contacto'){ mostrarContacto(false); }
+
   function mr(){ return document.getElementById('modalReservas'); }
   function abrirReservas(){ var m=mr(); if(m){ m.hidden=false; document.body.style.overflow='hidden'; } }
   function cerrarReservasFn(){ var m=mr(); if(m){ m.hidden=true; document.body.style.overflow=''; } }
@@ -679,6 +701,17 @@ body{padding-bottom:82px}
       entradas.forEach(function(x){ if(!x.isIntersecting){ cerrarMenu(); } });
     },{threshold:0});
     var secMenus=document.getElementById('menus'); if(secMenus) obsMenu.observe(secMenus);
+  }
+  function cerrarContacto(){
+    if(!contactoPanel) return;
+    contactoPanel.classList.remove('visible');
+    if(portadaContacto) portadaContacto.style.display='';
+  }
+  if('IntersectionObserver' in window){
+    var obsContacto=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(x){ if(!x.isIntersecting){ cerrarContacto(); } });
+    },{threshold:0});
+    var secContacto=document.getElementById('contacto'); if(secContacto) obsContacto.observe(secContacto);
   }
   var tabs=document.querySelectorAll('.pestanas [role="tab"]');
   tabs.forEach(function(t){
