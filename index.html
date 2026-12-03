@@ -160,7 +160,8 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08}
 
 /* ---------- Contáctanos ---------- */
 .contacto{background:var(--noche)}
-.contacto h2{font-size:40px;font-size:clamp(30px,5vw,44px);color:#fff;text-align:center;margin:10px 0 8px}
+.contacto h2{font-size:40px;font-size:clamp(30px,5vw,44px);color:#fff;text-align:center;margin:10px 0 8px;cursor:pointer;transition:color .3s ease}
+.contacto h2:hover,.contacto h2:focus-visible{color:var(--dorado-claro)}
 .contacto .sub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--dorado-claro);text-align:center;margin-bottom:36px}
 .form-contacto{max-width:620px;margin:0 auto;text-align:left}
 .form-contacto label{display:block;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--dorado-claro);margin:20px 0 8px}
@@ -552,9 +553,8 @@ body{padding-bottom:82px}
   <div class="contenedor">
     <div id="contactoPortada">
     <p class="sobre" data-es="Estamos para ti" data-en="We Are Here for You">Estamos para ti</p>
-    <h2 data-es="Contáctanos" data-en="Contact Us">Contáctanos</h2>
+    <h2 id="tituloContacto" role="button" tabindex="0" aria-expanded="false" aria-controls="contactoPanel" data-es="Contáctanos" data-en="Contact Us">Contáctanos</h2>
     <p class="sub" data-es="¡Escríbenos!" data-en="Drop us a line!">¡Escríbenos!</p>
-      <button class="btn btn-accion" id="btnMostrarContacto" type="button" data-es="Mostrar formulario" data-en="Show Form">Mostrar formulario</button>
     </div>
     <div id="contactoPanel">
     <form class="form-contacto" id="formContacto">
@@ -651,11 +651,15 @@ body{padding-bottom:82px}
     if(!contactoPanel) return;
     var yaVisible=contactoPanel.classList.contains('visible');
     contactoPanel.classList.add('visible');
+    if(tituloContacto) tituloContacto.setAttribute('aria-expanded','true');
     if(portadaContacto) portadaContacto.style.display='none';
     if(desplazar && !yaVisible){ setTimeout(function(){ contactoPanel.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
   }
-  var btnMC=document.getElementById('btnMostrarContacto');
-  if(btnMC) btnMC.addEventListener('click',function(){ mostrarContacto(true); });
+  var tituloContacto=document.getElementById('tituloContacto');
+  if(tituloContacto){
+    tituloContacto.addEventListener('click',function(){ mostrarContacto(true); });
+    tituloContacto.addEventListener('keydown',function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); mostrarContacto(true); } });
+  }
   document.querySelectorAll('a[href="#contacto"]').forEach(function(a){ a.addEventListener('click',function(){ mostrarContacto(false); }); });
   if(location.hash==='#contacto'){ mostrarContacto(false); }
 
@@ -705,6 +709,7 @@ body{padding-bottom:82px}
   function cerrarContacto(){
     if(!contactoPanel) return;
     contactoPanel.classList.remove('visible');
+    var tc=document.getElementById('tituloContacto'); if(tc) tc.setAttribute('aria-expanded','false');
     if(portadaContacto) portadaContacto.style.display='';
   }
   if('IntersectionObserver' in window){
