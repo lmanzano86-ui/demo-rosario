@@ -248,7 +248,8 @@ body{padding-bottom:82px}
 .dueno .ficha-dueno h3{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--noche-2);line-height:1.15}
 .dueno .ficha-dueno .pendiente{font-size:12.5px;font-style:italic;color:#6d573c;margin-top:2px}
 .dueno-foto{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
-.dueno-foto.borrosa{filter:blur(7px) brightness(.5);transform:scale(1.08)}
+.dueno-foto.borrosa{filter:blur(5px) brightness(.55);transform:scale(1.08)}
+.dueno-foto.borrosa::after{content:"";position:absolute;inset:0;background:rgba(12,6,3,.35)}
 .cartel-espera{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s ease;pointer-events:none;padding:20px}
 .dueno.activo .cartel-espera{opacity:1}
 .cartel-espera .c-caja{border:1px solid rgba(201,168,106,.8);background:rgba(20,12,6,.38);padding:20px 30px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
@@ -367,7 +368,7 @@ body{padding-bottom:82px}
   <p class="intro" data-es="Rosario nace de una misma idea: una mesa de fusión latina moderna en Tampa. Su historia, contada por ellos mismos, se presentará en esta sección." data-en="Rosario is born of one shared idea: a modern Latin fusion table in Tampa. Its story, told in their own words, will be presented in this section.">Rosario nace de una misma idea: una mesa de fusión latina moderna en Tampa. Su historia, contada por ellos mismos, se presentará en esta sección.</p>
   <div class="acordeon-duenos" id="acordeonDuenos">
     <article class="dueno activo" tabindex="0" role="button" aria-expanded="true" aria-label="Rosario / Rosario">
-      <div class="dueno-foto borrosa" style="background-image:url('imgs/hero.webp')"></div>
+      <div class="dueno-foto borrosa" style="background-image:url('imgs/rosario-rostro.webp')"></div>
       <div class="cartel-espera" aria-hidden="true"><div class="c-caja"><span class="c-meet">MEET</span><span class="c-nombre">Rosario</span><span class="c-soon">SOON · 01-15-2027</span></div></div>
       <p class="nombre-vertical" data-es="Rosario" data-en="Rosario">Rosario</p>
       <div class="ficha-dueno">
